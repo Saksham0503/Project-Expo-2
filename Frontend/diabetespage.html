@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction</title>
+    <link rel="stylesheet" href="diabetespage.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Diabetes Prediction System</h1>
+        <form id="diabetesForm">
+            <label>Pregnancies: <input type="number" id="pregnancies" required></label>
+            <label>Glucose Level: <input type="number" id="glucose" required></label>
+            <label>Blood Pressure: <input type="number" id="bloodPressure" required></label>
+            <label>Skin Thickness: <input type="number" id="skinThickness" required></label>
+            <label>Insulin: <input type="number" id="insulin" required></label>
+            <label>BMI: <input type="number" step="0.1" id="bmi" required></label>
+            <label>Diabetes Pedigree Function: <input type="number" step="0.01" id="pedigree" required></label>
+            <label>Age: <input type="number" id="age" required></label>
+            <button type="button" onclick="predictDiabetes()">Predict Diabetes</button>
+        </form>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function predictDiabetes() {
+            let pregnancies = document.getElementById("pregnancies").value;
+            let glucose = document.getElementById("glucose").value;
+            let bloodPressure = document.getElementById("bloodPressure").value;
+            let skinThickness = document.getElementById("skinThickness").value;
+            let insulin = document.getElementById("insulin").value;
+            let bmi = document.getElementById("bmi").value;
+            let pedigree = document.getElementById("pedigree").value;
+            let age = document.getElementById("age").value;
+
+            if (!pregnancies || !glucose || !bloodPressure || !skinThickness || !insulin || !bmi || !pedigree || !age) {
+                document.getElementById("result").innerHTML = "⚠️ Please fill all fields correctly.";
+                return;
+            }
+
+            // Simulating a basic prediction logic (replace with real ML model connection)
+            let riskFactor = (parseFloat(glucose) + parseFloat(bmi) + parseFloat(age)) / 3;
+            if (riskFactor > 100) {
+                document.getElementById("result").innerHTML = "🔴 You might have diabetes, please consult a doctor.";
+            } else {
+                document.getElementById("result").innerHTML = "🟢 Relax!! You are NOT diabetic.";
+            }
+        }
+    </script>
+</body>
+</html>
