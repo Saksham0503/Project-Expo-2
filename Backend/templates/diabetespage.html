@@ -47,6 +47,34 @@
                 document.getElementById("result").innerHTML = "🟢 Relax!! You are NOT diabetic.";
             }
         }
+        function predictDiabetes() {
+            let formData = {
+            pregnancies: document.getElementById("pregnancies").value,
+            glucose: document.getElementById("glucose").value,
+            bloodPressure: document.getElementById("bloodPressure").value,
+            skinThickness: document.getElementById("skinThickness").value,
+            insulin: document.getElementById("insulin").value,
+            bmi: document.getElementById("bmi").value,
+            pedigree: document.getElementById("pedigree").value,
+            age: document.getElementById("age").value
+        };
+
+        fetch("/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("result").innerHTML = "🔍 Prediction: " + data.prediction;
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            document.getElementById("result").innerHTML = "❌ Error occurred!";
+        });
+        }
     </script>
 </body>
 </html>
