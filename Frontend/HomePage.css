@@ -1,0 +1,209 @@
+/* Importing Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Body Background */
+body {
+    background: linear-gradient(135deg, #fcfaf2, #ffbfc5);
+    color: #333;
+    text-align: center;
+ 
+}
+
+/* HEADER */
+header {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: 0.4s ease-in-out;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LOGO */
+.logo-container {
+    display: flex;
+    align-items: center;
+    transform-style: preserve-3d;
+    transform: rotateY(10deg);
+    transition: transform 0.4s ease-in-out;
+}
+
+.logo-container:hover {
+    transform: rotateY(0deg);
+}
+
+.logo {
+    height: 50px;
+    margin-right: 10px;
+    border-radius: 50%; /* Make the logo image circular */
+    object-fit: cover; /* Ensure the image covers the entire circular area */
+}
+
+.site-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #eb8db5;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* NAVIGATION */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li {
+    display: inline;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    transition: color 0.3s;
+    position: relative;
+}
+
+/* NAV LINK HOVER EFFECT */
+nav ul li a::after {
+    content: "";
+    width: 0%;
+    height: 3px;
+    background: #eb8db5;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s ease-in-out;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* LOGIN BUTTON */
+.login-button {
+    background: linear-gradient(135deg, #ffbfc5, #eb8db5);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.3s ease-in-out, background 0.3s;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.login-button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #eb8db5, #ff8ea3);
+}
+
+/* HERO SECTION */
+/* HERO SECTION */
+/* HERO SECTION */
+.hero {
+    position: relative;
+    color: white;
+    padding: 150px 20px;
+    margin-top: 80px;
+    transform-style: preserve-3d;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.3);
+    height: 100vh; /* Make the hero section take full viewport height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Ensure the pseudo-element does not overflow */
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('homepage.jpg') no-repeat center center/cover; /* Ensure the path is correct */
+    filter: blur(5px); /* Apply blur effect */
+    z-index: -1; /* Place the pseudo-element behind the content */
+}
+
+.hero-content {
+    max-width: 700px;
+    margin: 0 auto;
+    animation: fadeIn 2s ease-in-out;
+    position: relative; /* Ensure the content is above the pseudo-element */
+    z-index: 1;
+}
+
+.hero h2 {
+    font-size: 40px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* CTA BUTTON */
+.cta-button {
+    background: white;
+    color: #eb8db5;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-size: 18px;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: transform 0.3s ease-in-out, background 0.3s;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.cta-button:hover {
+    transform: scale(1.1);
+    background: #ffbfc5;
+    color: white;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    margin-top: 50px;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
