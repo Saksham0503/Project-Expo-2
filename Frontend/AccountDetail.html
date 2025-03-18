@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account | AI Health Solutions</title>
+    <link rel="stylesheet" href="AccountDetail.css">
+    <script src="AccountDetail.js" defer></script>
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <div class="background">
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- ACCOUNT PAGE -->
+    <div class="account-card">
+        <div class="profile-picture">
+            <img src="account.png" alt="Profile Picture" class="profile-img" id="profileImg">
+            <input type="file" id="profileInput" accept="image/*" onchange="loadFile(event)">
+        </div>
+        <h2>My Account</h2>
+        <p>Manage your profile and update your details.</p>
+        <form id="accountForm">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your name">
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Enter your email">
+            </div>
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter your phone">
+            </div>
+            <div class="input-group">
+                <label>Date of Birth</label>
+                <input type="date" id="dob">
+            </div>
+            <div class="input-group">
+                <label>New Password</label>
+                <input type="password" id="password" placeholder="New password">
+            </div>
+            <button type="submit" class="save-btn">Save Changes</button>
+        </form>
+    </div>
+
+   
+
+</body>
+</html>
